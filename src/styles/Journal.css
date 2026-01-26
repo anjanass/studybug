@@ -1,0 +1,13 @@
+.journal-page {
+  padding: 30px;
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 10px;
+}
