@@ -22,7 +22,6 @@ const Auth = () => {
 
   return (
     <div className={`container ${isSignUp ? "right-panel-active" : ""}`}>
-
       {/* SIGN UP */}
       <div className="form-container sign-up-container">
         <form onSubmit={handleSignUp}>
@@ -66,7 +65,6 @@ const Auth = () => {
 
         </div>
       </div>
-
     </div>
   );
 };

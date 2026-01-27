@@ -1,22 +1,24 @@
 .dashboard {
-    -webkit-overflow-scrolling: touch;
   display: flex;
   height: 100vh;
-  background: #0f172a;
-  color: #e5e7eb;
-  overflow-y: auto; 
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: white;
+  overflow: hidden;
 }
 
 /* SIDEBAR */
 .sidebar {
   width: 220px;
-  background: #020617;
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(10px);
   padding: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .logo {
-  color: #a78bfa;
   margin-bottom: 30px;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
 .sidebar ul {
@@ -25,88 +27,324 @@
 }
 
 .sidebar li {
-  padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
   cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 
-.sidebar li.active,
 .sidebar li:hover {
-  background: #1e293b;
+  background: rgba(168, 85, 247, 0.2);
+  transform: translateX(5px);
 }
 
-/* CENTER */
+.sidebar li.active {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+}
+
+/* CONTENT - NO VERTICAL SCROLL */
 .content {
   flex: 1;
-  padding: 40px;
-}
-
-.unit-header {
-  background: #84cc16;
-  color: #022c22;
-  padding: 20px;
-  border-radius: 16px;
-  margin-bottom: 40px;
-}
-
-.learning-path {
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  justify-content: center;
+}
+
+/* HEADER */
+.unit-header.purple {
+  background: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+  flex-shrink: 0;
+}
+
+.unit-header h3 {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.unit-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* WAVY LEVEL PATH WITH CURVED CONNECTING LINES */
+.learning-path {
+  display: flex;
+  flex-direction: row;
   align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 60px 20px;
+  flex-shrink: 0;
+  position: relative;
+  height: 280px;
 }
 
 .lesson {
-  width: 80px;
-  height: 80px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  background: #22c55e;
+  border: none;
+  font-size: 36px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #334155, #475569);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  flex-shrink: 0;
+  z-index: 2;
+  margin: 0 30px;
+}
+
+/* WAVY PATTERN - ALTERNATING UP/DOWN */
+.lesson:nth-child(odd) {
+  transform: translateY(-50px);
+}
+
+.lesson:nth-child(even) {
+  transform: translateY(50px);
+}
+
+/* CURVED CONNECTING LINES BETWEEN LEVELS */
+.lesson::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 60px;
+  height: 120px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Curved line from odd (up) to even (down) */
+.lesson:nth-child(odd)::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120' preserveAspectRatio='none'%3E%3Cpath d='M 0,10 Q 30,10 60,110' stroke='rgba(168,85,247,0.4)' stroke-width='3' fill='none'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+  transform: translateY(-10px);
+}
+
+/* Curved line from even (down) to odd (up) */
+.lesson:nth-child(even)::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120' preserveAspectRatio='none'%3E%3Cpath d='M 0,110 Q 30,110 60,10' stroke='rgba(168,85,247,0.4)' stroke-width='3' fill='none'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+  transform: translateY(-110px);
+}
+
+/* Hide line after last level */
+.lesson:last-child::after {
+  display: none;
+}
+
+/* Maintain wave on hover */
+.lesson:nth-child(odd):hover:not(:disabled) {
+  transform: translateY(-50px) scale(1.15) rotate(5deg);
+}
+
+.lesson:nth-child(even):hover:not(:disabled) {
+  transform: translateY(50px) scale(1.15) rotate(5deg);
+}
+
+.lesson:hover:not(:disabled) {
+  box-shadow: 0 12px 30px rgba(168, 85, 247, 0.5);
+  filter: brightness(1.2);
+}
+
+/* PURPLE COMPLETED LEVELS */
+.lesson.done {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 8px 35px rgba(124, 58, 237, 0.7);
+  }
+}
+
+.lesson:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* SECTION NAV */
+.section-nav {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 30px;
+  justify-content: space-between;
+  margin-top: 50px;
+  gap: 20px;
+  flex-shrink: 0;
 }
 
-.lesson.locked {
-  background: #334155;
+.section-nav button {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* RIGHT PANEL */
+.section-nav button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.3);
+}
+
+.section-nav button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* RIGHT PANEL - NO VERTICAL SCROLL */
 .right-panel {
-  width: 300px;
-  padding: 20px;
+  width: 350px;
+  padding: 30px 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
+  overflow: hidden;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.card {
-  background: #020617;
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.card h3 {
+/* STATS CONTAINER - HORIZONTAL */
+.stats-container {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
   margin-bottom: 10px;
 }
 
+.stat-box {
+  flex: 1;
+  background: rgba(168, 85, 247, 0.2);
+  color: #e9d5ff;
+  padding: 14px 16px;
+  border-radius: 15px;
+  font-weight: 600;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.2);
+  background: rgba(168, 85, 247, 0.25);
+}
+
+.card {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(168, 85, 247, 0.1));
+  backdrop-filter: blur(10px);
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(168, 85, 247, 0.3);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.card p {
+  color: #e9d5ff;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
 .card button {
-  margin-top: 10px;
-  padding: 8px 14px;
+  margin-top: auto;
+  width: 100%;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
   border: none;
-  border-radius: 10px;
-  background: #a78bfa;
   color: white;
+  padding: 14px;
+  border-radius: 12px;
   cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.card.highlight {
-  border: 2px solid #22c55e;
+.card button:hover {
+  background: linear-gradient(135deg, #a855f7, #c084fc);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
 }
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .right-panel {
+    width: 280px;
+  }
+
+  .lesson {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 80px;
+  }
+
+  .sidebar .logo {
+    font-size: 1.2rem;
+  }
+
+  .sidebar li {
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+
+  .right-panel {
+    display: none;
+  }
+
+  .stats-container {
+    flex-direction: column;
+  }
 }

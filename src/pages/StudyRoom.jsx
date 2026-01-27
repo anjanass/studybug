@@ -1,12 +1,21 @@
 import { useState } from "react";
+import BookshelfModal from "./BookshelfModal";
+import CalendarModal from "./CalenderModal";
+import TodoModal from "./TodoModal";
+import SpotifyModal from "./SpotifyModal";
+import TrashModal from "./TrashModal";
+import "../styles/Bookshelf.css";
+import "../styles/CalenderModal.css";
+import "../styles/TodoModal.css";
+import "../styles/SpotifyModal.css";
+import "../styles/TrashModal.css";
 
 const StudyRoom = () => {
-  const [message, setMessage] = useState("");
-
-  const open = (msg) => {
-    console.log("Clicked:", msg);   // 👈 DEBUG LINE
-    setMessage(msg);
-  };
+  const [isBookshelfOpen, setIsBookshelfOpen] = useState(false);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [isTodoOpen, setIsTodoOpen] = useState(false);
+  const [isSpotifyOpen, setIsSpotifyOpen] = useState(false);
+  const [isTrashOpen, setIsTrashOpen] = useState(false);
 
   return (
     <div className="app">
@@ -21,38 +30,58 @@ const StudyRoom = () => {
       />
 
       {/* HOTSPOTS */}
+{/* 🎧 HEADPHONE */}
       <div
         className="hotspot headphone"
-        onClick={() => open("🎧 Headphone clicked")}
+        onClick={() => setIsSpotifyOpen(true)}
       />
-
+    
+      {/* 📅 CALENDAR */}
       <div
         className="hotspot calendar"
-        onClick={() => open("📅 Calendar clicked")}
+        onClick={() => setIsCalendarOpen(true)}
       />
 
+      {/* 📚 BOOKSHELF */}
       <div
         className="hotspot bookshelf"
-        onClick={() => open("📚 Bookshelf clicked")}
+        onClick={() => setIsBookshelfOpen(true)}
       />
 
+      {/* 📝 WHITEBOARD → TODO */}
       <div
         className="hotspot whiteboard"
-        onClick={() => open("📝 Whiteboard clicked")}
+        onClick={() => setIsTodoOpen(true)}
       />
 
       <div
         className="hotspot dustbin"
-        onClick={() => open("🗑️ Dustbin clicked")}
+        onClick={() => setIsTrashOpen(true)}
       />
 
-      <div
-        className="hotspot cat"
-        onClick={() => open("🐱 Cat clicked")}
-      />
+      <div className="hotspot cat" />
 
-      {/* TEST OUTPUT */}
-      {message && <div className="debug-box">{message}</div>}
+      {/* BOOKSHELF MODAL */}
+      {isBookshelfOpen && (
+        <BookshelfModal onClose={() => setIsBookshelfOpen(false)} />
+      )}
+
+      {isCalendarOpen && (
+        <CalendarModal onClose={() => setIsCalendarOpen(false)} />
+      )}
+
+       {isTodoOpen && (
+        <TodoModal onClose={() => setIsTodoOpen(false)} />
+      )}
+
+      {isSpotifyOpen && (
+        <SpotifyModal onClose={() => setIsSpotifyOpen(false)} />
+      )}
+  
+
+      {isTrashOpen && (
+        <TrashModal onClose={() => setIsTrashOpen(false)} />
+      )}
     </div>
   );
 };

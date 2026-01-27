@@ -1,75 +1,122 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Dashboard.css";
 
+const sectionsData = [
+  {
+    title: "Focus & Productivity",
+    unit: "Section 1 · Unit 1",
+    levels: [true, true, false, false, false],
+  },
+  {
+    title: "Deep Work",
+    unit: "Section 2 · Unit 1",
+    levels: [false, false, false, false, false],
+  },
+  {
+    title: "Peak Performance",
+    unit: "Section 3 · Unit 1",
+    levels: [false, false, false, false, false],
+  },
+];
+
 const Dashboard = () => {
   const navigate = useNavigate();
+  const [sectionIndex, setSectionIndex] = useState(0);
+  const [sections, setSections] = useState(sectionsData);
+
+  const completeLevel = (levelIndex) => {
+    const updated = [...sections];
+    updated[sectionIndex].levels[levelIndex] = true;
+    setSections(updated);
+
+    const allCompleted = updated[sectionIndex].levels.every(Boolean);
+    if (allCompleted && sectionIndex < sections.length - 1) {
+      setTimeout(() => setSectionIndex(sectionIndex + 1), 500);
+    }
+  };
 
   return (
     <div className="dashboard">
-      
+
       {/* LEFT SIDEBAR */}
       <aside className="sidebar">
         <h2 className="logo">🐞 StudyBug</h2>
         <ul>
           <li className="active">Learn</li>
-          <li>Notes</li>
-          <li>Journal</li>
+          <li onClick={() => navigate("/notes")}>Notes</li>
+          <li onClick={() => navigate("/journal")}>Journal</li>
           <li>Profile</li>
         </ul>
       </aside>
 
-      {/* CENTER CONTENT */}
+      {/* MAIN CONTENT */}
       <main className="content">
-        <div className="unit-header">
-          <h3>Section 1 · Unit 1</h3>
-          <h1>Focus & Productivity</h1>
+
+        {/* SECTION HEADER */}
+        <div className="unit-header purple">
+          <h3>{sections[sectionIndex].unit}</h3>
+          <h1>{sections[sectionIndex].title}</h1>
         </div>
 
+        {/* LEVELS - WAVY */}
         <div className="learning-path">
-          <div className="lesson active">⭐</div>
-          <div className="lesson">⭐</div>
-          <div className="lesson locked">🔒</div>
+          {sections[sectionIndex].levels.map((done, i) => (
+            <button
+              key={i}
+              className={`lesson ${done ? "done" : ""}`}
+              disabled={!done && i !== sections[sectionIndex].levels.findIndex(l => !l)}
+              onClick={() => completeLevel(i)}
+            >
+              {done ? "⭐" : i === sections[sectionIndex].levels.findIndex(l => !l) ? "★" : "🔒"}
+            </button>
+          ))}
         </div>
+
+        {/* SECTION NAVIGATION */}
+        <div className="section-nav">
+          <button
+            disabled={sectionIndex === 0}
+            onClick={() => setSectionIndex(sectionIndex - 1)}
+          >
+            ⬅ Previous
+          </button>
+
+          <button
+            disabled={sectionIndex === sections.length - 1}
+            onClick={() => setSectionIndex(sectionIndex + 1)}
+          >
+            Next ➡
+          </button>
+        </div>
+
       </main>
 
       {/* RIGHT PANEL */}
       <aside className="right-panel">
 
-        {/* NOTES */}
+        {/* STATS - HORIZONTAL */}
+        <div className="stats-container">
+          <div className="stat-box">🔥 3 Day Streak</div>
+          <div className="stat-box">⚡ 310 XP</div>
+        </div>
+
         <div className="card">
           <h3>📝 Notes</h3>
           <p>Quickly jot down study notes</p>
           <button onClick={() => navigate("/notes")}>Open Notes</button>
         </div>
 
-        {/* JOURNAL */}
         <div className="card">
           <h3>📔 Daily Journal</h3>
           <p>Track your learning journey</p>
           <button onClick={() => navigate("/journal")}>Write Journal</button>
         </div>
 
-        {/* STUDY ROOM */}
-        <div className="card ">
+        <div className="card">
           <h3>🎧 Study Room</h3>
           <p>Enter your virtual study space</p>
-          <button onClick={() => navigate("/studyroom")}>
-            Enter Room
-          </button>
-        </div>
-
-        <div className="card-grid">
-          <div className="card">
-            <h3>🔥 Study Streak</h3>
-            <p>Keep your daily streak alive</p>
-            <span className="stat">3 Days</span>
-          </div>
-
-          <div className="card">
-            <h3>⏱ Focus Time</h3>
-            <p>Total focused study time</p>
-            <span className="stat">2h 45m</span>
-          </div>
+          <button onClick={() => navigate("/studyroom")}>Enter Room</button>
         </div>
 
       </aside>
